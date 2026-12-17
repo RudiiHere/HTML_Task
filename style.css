@@ -1,0 +1,125 @@
+/* ===== Design tokens ===== */
+:root {
+  --bg: #eef2f0;
+  --card: #ffffff;
+  --ink: #16241f;
+  --muted: #5b6b65;
+  --line: #cfd9d4;
+  --brand: #0f6b5c;
+  --brand-dark: #0a4d42;
+  --danger: #b3261e;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 32px 16px;
+  font-family: "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.5;
+}
+
+.form-card {
+  width: 100%;
+  max-width: 460px;
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 32px;
+  box-shadow: 0 8px 24px rgba(15, 107, 92, 0.08);
+}
+.form-card.wide { max-width: 620px; }
+
+h1 { margin: 0 0 4px; font-size: 1.6rem; }
+.subtitle { margin: 0 0 24px; color: var(--muted); }
+
+/* ===== Fields ===== */
+.field { margin-bottom: 18px; }
+
+label,
+legend {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 0.95rem;
+}
+.req { color: var(--danger); }
+
+input[type="text"],
+input[type="email"],
+input[type="password"],
+input[type="date"],
+input[type="tel"],
+select,
+textarea {
+  width: 100%;
+  padding: 10px 12px;
+  font: inherit;
+  color: var(--ink);
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+textarea { resize: vertical; min-height: 90px; }
+
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 3px solid rgba(15, 107, 92, 0.25);
+  border-color: var(--brand);
+}
+
+/* ===== Radio / checkbox groups ===== */
+fieldset {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 10px 14px 6px;
+  margin: 0 0 18px;
+}
+legend { padding: 0 6px; }
+
+.choice {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 18px 8px 0;
+  font-weight: 400;
+}
+.choice input { accent-color: var(--brand); width: 16px; height: 16px; }
+
+.terms { display: flex; align-items: flex-start; gap: 8px; font-weight: 400; }
+.terms input { margin-top: 4px; accent-color: var(--brand); }
+
+/* ===== Two-column layout on wider screens ===== */
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+@media (max-width: 560px) {
+  .row { grid-template-columns: 1fr; }
+  .form-card { padding: 22px; }
+}
+
+/* ===== Buttons ===== */
+.actions { display: flex; gap: 12px; margin-top: 8px; }
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 11px 20px;
+  border-radius: 6px;
+  cursor: pointer;
+  border: 1px solid var(--brand);
+}
+button[type="submit"] { background: var(--brand); color: #fff; flex: 1; }
+button[type="submit"]:hover { background: var(--brand-dark); }
+button[type="reset"] { background: #fff; color: var(--brand); }
+button[type="reset"]:hover { background: #e6f1ee; }
+.full { width: 100%; }
+
+.switch { margin: 20px 0 0; text-align: center; color: var(--muted); }
+.switch a { color: var(--brand); font-weight: 600; }
